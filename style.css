@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    touch-action: manipulation; /* Optimiza toques en móvil */
+}
+
+body {
+    background-color: #e0f2fe;
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Mejor para scroll en móviles cortos */
+    min-height: 100vh;
+    margin: 0;
+    padding: 10px;
+    color: #0c4a6e;
+}
+
+.game-container {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 500px; /* Tamaño ideal para PC y Tablet */
+    border-top: 8px solid #0284c7;
+}
+
+h1 { font-size: 1.4rem; margin: 10px 0; }
+
+.subject-banner {
+    background: #0ea5e9;
+    color: white;
+    padding: 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.stat-card {
+    background: #f0f9ff;
+    padding: 8px 2px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.canvas-container {
+    background: #f8fafc;
+    border-radius: 15px;
+    margin: 10px auto;
+    width: fit-content;
+}
+
+canvas {
+    max-width: 100%; /* Se encoge en celulares pequeños */
+    height: auto;
+}
+
+.word-style {
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    margin: 15px 0;
+    color: #0369a1;
+    font-weight: 700;
+    word-wrap: break-word;
+}
+
+.keyboard-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 letras por fila en móvil */
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.key {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    height: 45px; /* Altura táctil ideal */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.key:hover { background: #bae6fd; }
+.key:disabled { opacity: 0.3; cursor: not-allowed; }
+
+#nextBtn {
+    width: 100%;
+    margin-top: 20px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* AJUSTES PARA CELULARES PEQUEÑOS */
+@media (max-width: 380px) {
+    .word-style { font-size: 1.4rem; }
+    .key { height: 40px; font-size: 0.9rem; }
+    .keyboard-grid { grid-template-columns: repeat(6, 1fr); }
+}
